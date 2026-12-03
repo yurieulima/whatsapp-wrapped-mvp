@@ -1,0 +1,45 @@
+export type ChatMessage = {
+  timestamp: Date;
+  author: string;
+  text: string;
+  index: number;
+};
+export type ParticipantStats = {
+  name: string;
+  messages: number;
+  nightMessages: number;
+  activeDays: number;
+  longestStreak: number;
+  emojiCount: number;
+  linkCount: number;
+  busiestDayCount: number;
+  averageMessagesPerActiveDay: number;
+  sharePercent: number;
+};
+export type ChatStats = {
+  year: number;
+  groupName: string;
+  totalMessages: number;
+  participants: ParticipantStats[];
+  messagesByMonth: number[];
+  messagesByHour: number[];
+  messagesByDay: { date: string; count: number }[];
+  busiestDay: { date: string; count: number } | null;
+  busiestMonth: { month: number; count: number } | null;
+  topTalker: ParticipantStats | null;
+  nightOwl: ParticipantStats | null;
+  longestRun: { author: string; count: number } | null;
+  longestGroupStreak: number;
+  longestSilenceHours: number;
+  activeDays: number;
+  messagesByWeekday: number[];
+  averageMessagesPerActiveDay: number;
+  busiestWeekday: number | null;
+  mostPresent: ParticipantStats | null;
+  leastTalkative: ParticipantStats | null;
+  mostEmojis: ParticipantStats | null;
+  mostLinks: ParticipantStats | null;
+  mostConsistent: ParticipantStats | null;
+  biggestSingleDay: ParticipantStats | null;
+  mostUsedEmoji: { emoji: string; count: number } | null;
+};
